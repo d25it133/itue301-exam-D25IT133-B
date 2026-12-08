@@ -137,7 +137,14 @@ Measured using `npm run build` (Vite v8.4.1) before and after wrapping `DoctorPa
 
 Measurements for `GET /api/v1/doctors` (`node-cache`, 60s TTL, key `doctors:all`):
 
-*Pending live MongoDB Atlas execution — will be updated immediately after running 3 MISS and 3 HIT requests against the live server.*
+| Run # | `X-Cache: MISS` (MongoDB Atlas) | `X-Cache: HIT` (`node-cache` Memory) |
+| :--- | :--- | :--- |
+| Run 1 | `134.91 ms` | `1.66 ms` |
+| Run 2 | `101.38 ms` | `1.79 ms` |
+| Run 3 | `103.35 ms` | `1.59 ms` |
+| **Average** | **`113.21 ms`** | **`1.68 ms`** |
+
+Serving `GET /api/v1/doctors` from `node-cache` cuts average response time from `113.21 ms` to `1.68 ms` (~67x faster) by eliminating the MongoDB Atlas network round-trip and query execution on repeated reads.
 
 ---
 
